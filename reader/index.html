@@ -109,6 +109,6 @@ $('#zoom-button').addEventListener('click',()=>{zoomIndex=activeIndex();zoomFact
 $('#fullscreen-button').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#fullscreen-button').textContent='请使用浏览器全屏'}});document.addEventListener('fullscreenchange',()=>$('#fullscreen-button').textContent=document.fullscreenElement?'退出全屏':'全屏');
 const last=Number(stored('bq-expanded-page'));if(last>0&&last<BOOK_PAGES.length){$('#resume').hidden=false;$('#resume').addEventListener('click',()=>go(last))}
 addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const s=getSize();if([s.w,s.h,s.narrow].join(':')!==sizeKey)initBook(activeIndex())},180)});
-try{const hash=Number(new URLSearchParams(location.hash.slice(1)).get('page')??(innerWidth<=650?2:1));initBook(Number.isInteger(hash)&&hash>=0&&hash<BOOK_PAGES.length?hash:0)}catch(err){$('#loading').className='fatal';$('#loading').textContent='翻阅暂时未能载入，请刷新页面重试。';console.error(err)}
+try{const hash=Number(new URLSearchParams(location.hash.slice(1)).get('page')??0);initBook(Number.isInteger(hash)&&hash>=0&&hash<BOOK_PAGES.length?hash:0)}catch(err){$('#loading').className='fatal';$('#loading').textContent='翻阅暂时未能载入，请刷新页面重试。';console.error(err)}
 })();
 </script></body></html>
