@@ -6,7 +6,8 @@
 - 构建命令：=bash scripts/build.sh=
 - 输出目录：=public=
 
-样书源码和资源位于 =reader/=。构建脚本将其复制到干净的 =public/= 目录。
+样书源码和资源位于 =reader/=。构建脚本将其复制到干净的 =public/= 目录，并从同一份样书数据生成 =/read/= 文字版。=robots.txt= 与 =sitemap.xml= 使用首页的正式网址。
+更换扫描页或封面后，使用支持 WebP 的 Pillow 运行 =python3 scripts/prepare-reader-images.py=，再提交更新的图片。
 推送其他分支后可使用 Cloudflare Pages 预览，推送 main 后发布生产版本。
 
 旧 Hugo 站点保存在标签 =before-reader-migration-20261128=，其内容文件也保留在仓库中。
